@@ -1,13 +1,14 @@
 class Solution {
     public int lengthOfLongestSubstring(String s) {
-        Queue<Character> q = new LinkedList<>();
+        HashSet<Character> set = new HashSet<>();
         int ans = 0;
-        for(int i=0; i<s.length(); i++) {
-            while(q.contains(s.charAt(i))) {
-                q.poll();
+        int l=0;
+        for(int r=0; r<s.length(); r++) {
+            while(set.contains(s.charAt(r))) {
+                set.remove(s.charAt(l++));
             }
-            q.offer(s.charAt(i));
-            ans = Math.max(q.size(),ans);
+            set.add(s.charAt(r));
+            ans = Math.max(set.size(),ans);
         }
         return ans;
     }
