@@ -1,6 +1,6 @@
 class Solution {
     public int i = 0;
-    public String decode(String s) {
+    public String decodeString(String s) {
         StringBuilder str = new StringBuilder("");
         int k = 0;
         while(i<s.length()) {
@@ -10,7 +10,7 @@ class Solution {
             }
             else if(ch == '[') {
                 i++;
-                StringBuilder sub = new StringBuilder(decode(s));
+                StringBuilder sub = new StringBuilder(decodeString(s));
                 while(k>0) {
                     str.append(sub);
                     k--;
@@ -24,10 +24,7 @@ class Solution {
             }
             i++;
         }
-        
+
         return new String(str);
-    }
-    public String decodeString(String s) {
-        return decode(s);
     }
 }
