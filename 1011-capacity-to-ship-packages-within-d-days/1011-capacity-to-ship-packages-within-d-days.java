@@ -21,11 +21,9 @@ class Solution {
         }
         int low = max;
         int high = sum;
-        int ans = 0;
         while(low < high) {
             int mid = low + (high-low)/2;
             if(canShip(mid,weights,days)) {
-                ans = mid;
                 high = mid;
             }
             else {
