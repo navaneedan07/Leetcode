@@ -14,15 +14,28 @@
  * }
  */
 class Solution {
-    List<Integer> ls = new ArrayList<>();
-    void dfs(TreeNode root) {
-        if(root == null) return;
-        dfs(root.left);
-        dfs(root.right);
-        ls.add(root.val);
-    }
     public List<Integer> postorderTraversal(TreeNode root) {
-        dfs(root);
+        List<Integer> ls = new ArrayList<>();
+        Stack<TreeNode> st = new Stack<>();
+        Stack<Boolean> visit = new Stack<>();
+        st.push(root);
+        visit.push(false);
+        while(!st.isEmpty()) {
+            TreeNode curr = st.pop();
+            boolean visited = visit.pop();
+            if(curr != null) {
+                if(visited)
+                    ls.add(curr.val);
+                else {
+                    st.push(curr);
+                    visit.push(true);
+                    st.push(curr.right);
+                    visit.push(false);
+                    st.push(curr.left);
+                    visit.push(false);
+                }
+            }
+        }
         return ls;
     }
 }
