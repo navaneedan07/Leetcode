@@ -10,13 +10,10 @@
 
 class Solution {
     public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
-        TreeNode ans = root;
         if(p.val < root.val && q.val < root.val)
-            ans = lowestCommonAncestor(root.left,p,q);
+            return lowestCommonAncestor(root.left,p,q);
         else if(p.val > root.val && q.val > root.val)
-            ans = lowestCommonAncestor(root.right,p,q);
-        else 
-            return ans;
-        return ans;
+            return lowestCommonAncestor(root.right,p,q);
+        return root;
     }
 }
