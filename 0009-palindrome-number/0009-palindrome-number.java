@@ -1,18 +1,13 @@
 class Solution {
     public boolean isPalindrome(int x) {
-        int num = x;
+        int num = 0;
+        int x1 = x;
         Stack<Integer> st = new Stack<>();
-        if(num < 0) return false;
-        while(num != 0) {
-            st.push(num%10);
-            num = num/10;
+        if(x1 < 0) return false;
+        while(x1 != 0) {
+            num = (num*10) + (x1%10);
+            x1=x1/10;
         }
-        num = x;
-        while(!st.isEmpty() && num != 0) {
-            if(st.pop() != num%10)
-                return false;
-            num = num/10;
-        }
-        return true;
+        return x==num;
     }
 }
