@@ -5,18 +5,12 @@ class Solution {
         ls.add(new ArrayList<>());
         for(int n: nums) {
             List<List<Integer>> ls1 = new ArrayList<>();
+            HashSet<List<Integer>> set = new HashSet<>();
             for(List<Integer> p : ls) {
                 for(int i=0; i<p.size()+1; i++) {
                     List<Integer> p1 = new ArrayList<>(p);
                     p1.add(i,n);
-                    boolean same = false;
-                    for(List<Integer> t : ls1) {
-                        if(t.equals(p1)) {
-                            same = true;
-                            break;
-                        }
-                    }
-                    if(!same)
+                    if(set.add(p1))
                         ls1.add(p1);
                 }
             }
