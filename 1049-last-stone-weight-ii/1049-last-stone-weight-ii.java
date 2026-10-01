@@ -7,10 +7,11 @@ class Solution {
         if(i==stones.length) {
             return Math.abs((sum-total)-total);
         }
-        if(map.containsKey(new Key(i,total)))
-            return map.get(new Key(i,total));
-        map.put(new Key(i,total), Math.min(dfs(i+1, total + stones[i], stones), dfs(i+1, total, stones)));
-        return map.get(new Key(i,total));
+        Key k = new Key(i,total);
+        if(map.containsKey(k))
+            return map.get(k);
+        map.put(k, Math.min(dfs(i+1, total + stones[i], stones), dfs(i+1, total, stones)));
+        return map.get(k);
     }
     public int lastStoneWeightII(int[] stones) {
         map = new HashMap<>();
