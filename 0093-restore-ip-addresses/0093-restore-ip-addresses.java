@@ -19,6 +19,7 @@ class Solution {
     }
     public List<String> restoreIpAddresses(String s) {
         res = new ArrayList<>();
+        if(s.length() > 12) return res;
         dfs(0,0,new StringBuilder(""),s);
         return res;
     }
