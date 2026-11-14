@@ -1,4 +1,14 @@
 class Solution {
+    int[] reverse(int start, int end, int[] nums) {
+        while(start < end) {
+            int temp = nums[start];
+            nums[start] = nums[end];
+            nums[end] = temp;
+            start++;
+            end--;
+        }
+        return nums;
+    }
     public void nextPermutation(int[] nums) {
         int pivot = 0;
         for(int i=nums.length-2; i>=0; i--) {
@@ -8,7 +18,7 @@ class Solution {
             }
         }
         if(pivot == 0) {
-            Arrays.sort(nums);
+            nums = reverse(0, nums.length-1, nums);
             return;
         }
         int swap = nums.length-1;
@@ -18,6 +28,6 @@ class Solution {
         int temp = nums[pivot-1];
         nums[pivot-1] = nums[swap];
         nums[swap] = temp;
-        Arrays.sort(nums, pivot, nums.length);
+        nums = reverse(pivot, nums.length-1, nums);
     }
 }
