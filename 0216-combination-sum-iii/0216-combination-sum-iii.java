@@ -1,6 +1,8 @@
 class Solution {
     List<List<Integer>> res;
     void dfs(int i, int k, int target, List<Integer> curr) {
+        if(curr.size() > k || target < 0)
+            return;
         if(curr.size() == k && target == 0) {
             res.add(new ArrayList<>(curr));
             return;
