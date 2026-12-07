@@ -2,12 +2,10 @@ class Solution {
     int[] par;
     int[] rank;
     int find(int n) {
-        int p = par[n];
-        while(p != par[p]) {
-            par[p] = par[par[p]];
-            p = par[p];
+        if(par[n] != n) {
+            par[n] = find(par[n]);
         }
-        return p;
+        return par[n];
     }
     boolean union(int u, int v) {
         int p1 = find(u), p2 = find(v);
