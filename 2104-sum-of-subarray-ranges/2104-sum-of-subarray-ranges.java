@@ -1,14 +1,24 @@
 class Solution {
     public long subArrayRanges(int[] nums) {
-        long res = 0;
-        for(int i=0; i<nums.length; i++) {
-            int min = Integer.MAX_VALUE;
-            int max = Integer.MIN_VALUE;
-            for(int j=i; j<nums.length; j++) {
-                min = Math.min(min, nums[j]);
-                max = Math.max(max, nums[j]);
-                res += (long)(max-min);
+        Stack<Integer> min = new Stack<>();
+        Stack<Integer> max = new Stack<>();
+        long res = 0L;
+        int n = nums.length;
+        for(int i=0; i<=n; i++) {
+            while(!min.isEmpty() && (i==n || nums[i] < nums[min.peek()])) {
+                int j = min.pop();
+                long l = min.isEmpty() ? j+1 : j - min.peek();
+                long r = i-j;
+                res -= (long)nums[j]*l*r;
             }
+            min.push(i);
+            while(!max.isEmpty() && (i==n || nums[i] > nums[max.peek()])) {
+                int j = max.pop();
+                long l = max.isEmpty() ? j+1 : j - max.peek();
+                long r = i-j;
+                res += (long)nums[j]*l*r;
+            }
+            max.push(i);
         }
         return res;
     }
