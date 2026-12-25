@@ -13,9 +13,9 @@ class Solution {
                 }
             }
         }
+        int[][] dir = {{1,0},{0,1},{-1,0},{0,-1}};
         while(!q.isEmpty()) {
             int[] k = q.poll();
-            int[][] dir = {{1,0},{0,1},{-1,0},{0,-1}};
             for(int[] d : dir) {
                 int r = k[0] + d[0];
                 int c = k[1] + d[1];
